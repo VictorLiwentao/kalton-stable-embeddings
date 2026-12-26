@@ -1,6 +1,6 @@
 # Stable metrics on separable reflexive Banach spaces
 
-This Lean project checks both parts of Theorem A. See [the axiom report](verification/audit.log) for the definitions and result types. The mathematical sources are N. J. Kalton, [Coarse and uniform embeddings into reflexive spaces](https://doi.org/10.1093/qmath/ham018), Problems 6.1 and 6.2, and the accompanying manuscript by Wentao Li and ChatGPT (OpenAI), December 25, 2026. ChatGPT produced the formalization.
+This Lean project checks both parts of Theorem A. See [the axiom report](verification/audit.log) for the definitions and result types. The mathematical sources are N. J. Kalton, [Coarse and uniform embeddings into reflexive spaces](https://doi.org/10.1093/qmath/ham018), Problems 6.1 and 6.2, and the [accompanying manuscript](paper/paper.pdf) by Wentao Li and ChatGPT (OpenAI), first drafted December 25 and revised December 26, 2026. ChatGPT produced the formalization.
 
 ## Reproduce
 
@@ -26,9 +26,9 @@ This builds the library, prints the declarations and their dependencies on axiom
 | Weak limits and dual separability | [Basic](Kalton/Basic.lean) proves `dual_limit`, `Reflexive.weak_limit`, `Reflexive.separable` using real ultralimits and separation of a closed span. |
 | Lemma 3.1 | [Cells](Kalton/Cells.lean) proves `layer_finer`, `layer_inherit`, `layer_eval` and `rep_norm`. It uses finite initial families of closed-ball constraints in place of the weighted potential. |
 | Equations (3.1)–(3.3) and the triangle inequality | [Directed](Kalton/Directed.lean) takes an infimum over finite levels. `level_approx` is uniform in the first argument, so this gives the same value as adjoining infinity. |
-| Lemma 4.1 | [Moving](Kalton/Moving.lean) proves `support`, `support_tail` and `moving_level`. Finite levels and the tail are treated separately. The changing indices require no countable intersection of large sets. |
-| Proposition 2.2 | [Clamp](Kalton/Clamp.lean) proves `Middle.clip`, `locked_sup`, `locked_lim` and `Locked.separate`. The increasing supremum uses the starting value d/3. The fixed-point test replaces the endpoint-gap formula. |
+| Lemma 4.1 and (4.3)–(4.4) | [Moving](Kalton/Moving.lean) proves `support`, `support_tail` and `moving_level`. The formal support estimate uses T(b) in place of the larger value T∞(b) in (4.3). This suffices for the uniform lower estimate in (4.4). The changing indices require no countable intersection of large sets. |
+| Proposition 2.2 | [Clamp](Kalton/Clamp.lean) proves `Middle.clip`, `locked_sup`, `locked_lim` and `Locked.separate`. Both proofs start at d/3 in (2.6). Lean proves uniqueness of the common fixed point in place of the interval width computation (2.8). |
 | Lemma 2.1 and stability | [Assemble](Kalton/Assemble.lean) proves `dist_middle`, `thresholds` and `dist_stable`. The two iterated limits are fixed by all the same finite clamps. If they differed, every anchor would leave a common gap, contradicting the weak-center estimates. |
-| Sharpness | [Example](Kalton/Example.lean) builds a graph norm. [Sharp](Kalton/Sharp.lean) proves `far`, `near`, `obstruction` and `optimal`. It uses a single real ℓ² with scalar, odd and positive even coordinates. |
+| Sharpness | [Example](Kalton/Example.lean) builds a graph norm. [Sharp](Kalton/Sharp.lean) proves `far`, `near`, `obstruction` and `optimal`. The coordinates and normalization match Figure 1 and (5.1). Only the lower bound above the diagonal and the upper bound on and below it are needed in Lean. |
 
 The code establishes the stated embedding and optimum. It does not encode the literature survey, the alternate potential argument, or the two further corollaries that invoke other papers. Successful replay establishes the Lean statements. It does not establish novelty or constitute external mathematical review.

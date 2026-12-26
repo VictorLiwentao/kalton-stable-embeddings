@@ -2,9 +2,9 @@
 
 [Paper (PDF)](paper.pdf) · [Source](paper.tex) · [Lean project](../VERIFICATION.md) · [Axiom report](../verification/audit.log) · [Nanoda report](../verification/nanoda.log) · [Original question](target.json) · [BibTeX](../citation.bib)
 
-**Theorem A verified in Lean, December 25, 2026.** Theorem A constructs a stable metric D on every separable reflexive Banach space X, with norm distance divided by three ≤ D ≤ norm distance on all of X. The distortion three is best possible. The identity is a simultaneous coarse and uniform embedding, including on the unit ball.
+**First draft December 25, 2026 · Revised December 26, 2026.** Theorem A constructs a stable metric on every separable reflexive Banach space with distortion at most three. Its second part shows that every smaller constant fails, even on the closed unit ball of a suitable renorming of real ℓ².
 
-The paper answers the full [ProofAtlas v36, status 12](https://www.proofatlas.ai/data/open-problems/top500-v36-status-12.json) question ranked 418 in that edition. The number is edition-dependent. Use the mathematical title or the permanent problem ID in target.json. Kalton posed the question in [Problems 6.1 and 6.2, p. 412](https://kaltonmemorial.missouri.edu/assets/docs/qjm2007.pdf#page=20). His Theorem 2.1 goes in the reverse direction. See Section 6 and the [proof map](../VERIFICATION.md#proof-map) for the alternate implementation of the same theorem. The two corollaries citing prior literature have written proofs only.
+Kalton's [Problems 6.1 and 6.2, p. 412](https://kaltonmemorial.missouri.edu/assets/docs/qjm2007.pdf#page=20) concern embeddings into stable metric spaces. The result answers Problem 6.1 for separable spaces and Problem 6.2 in full. Theorem 2.1 of the same paper goes in the reverse direction. The [archived question](target.json) was ranked 418 in [ProofAtlas v36, status 12](https://www.proofatlas.ai/data/open-problems/top500-v36-status-12.json). That number is specific to the edition.
 
 ## The two formal statements
 
@@ -13,19 +13,17 @@ The paper answers the full [ProofAtlas v36, status 12](https://www.proofatlas.ai
 
 [Build instructions](../VERIFICATION.md#reproduce) · [Kernel replay](../verification/replay.log) · [Checksums](../SHA256SUMS)
 
-## How to check it
+## Where the main arguments are
 
-1. **The domain.** The construction starts with a countable dense sequence of X and finite weak-star compact covers of the full dual unit ball. These exist for every separable reflexive space. No approximation property or Schauder basis is assumed. The closed unit ball and bounded sets enter the proof for compactness and stability. The final distance applies to all pairs of points simultaneously.
+**[The final metric, pp. 3–5](paper.tex#L332).** The finite metrics in (2.6) still use the original norm distance, which can fail to be stable. Proposition 2.2 bounds the final metric above and below by two stable expressions for every finite prefix of the construction. Formula (2.8) computes the width of the resulting interval. The weak limits of the two sequences give (2.4), so the width after taking the iterated limits tends to zero.
 
-2. **The moving level.** At a fixed finite level, the second input is seen through finitely many evaluations. That fact alone cannot justify exchanging a minimum with a weak limit. In Lemma 4.1 the norming functionals for the first sequence against the fixed weak limit select one cell at each level. Their weak-star limit belongs to each selected cell. The minimizing rule in Lemma 3.1 forces the representatives to converge in dual norm. This controls evaluations against an arbitrary bounded second sequence even when its minimizing level varies. Each cell selection uses one ultrafilter-large set. Countable completeness is unnecessary.
+**[The dual covers, pp. 5–7](paper.tex#L436).** The proof needs approximation in two different senses. Small weak-star diameter controls the error at each fixed vector. The minimization in Lemma 3.1 gives convergence in dual norm at each fixed functional. The two cases of [Lemma 3.2](paper.tex#L516) explain why a refinement has to preserve a representative as well as cover every point of its parent.
 
-3. **The metric.** The test in (3.1) is asymmetric. In the triangle proof one needs descendants through a specified point in one ordering and descendants retaining the representative in the other. Both are built into the covers. After symmetrizing, the maximum of a pseudometric and a metric is a metric. Capping it by a path through a fixed point preserves the triangle inequality because the radial cost is 1-Lipschitz. The lower bound survives at every finite stage.
+**[The moving minimum, pp. 7–8](paper.tex#L587).** The example before Lemma 4.1 shows why convergence at each fixed level is insufficient. A single weak-star limit of norming functionals gives (4.3) at every level. Inequality (4.4) then bounds the whole tail on one large set. Only finitely many earlier levels remain.
 
-4. **The limit.** A pointwise limit of stable metrics need not be stable. The finite metrics in (2.6) even use the original distance. Instead, put them and the final metric between two stable expressions made from finitely many comparisons. Apply both orders of limits to these same bounds. The width tends to zero by Lemma 2.1. This also covers equality of the limiting bounds and sequences with zero weak radii.
+**[Sharpness, pp. 8–9](paper.tex#L671).** Figure 1 displays the distance matrix. The signed coordinate test in the graph norm starts at −1/2 and gains one for each matching index. A simultaneous match is possible precisely above the diagonal. Thus the two orders give 3/2 and 1/2. For a map into a stable space with bounds c and C, the common limit must be at least 3c/2 and at most C/2.
 
-5. **The lower bound.** In (5.1) the last coordinate test takes its large value exactly when its two indices match the chosen basis vectors and are in increasing order. The norm includes the ordinary component norms. The two sequences have norms at most two. On dividing by two, the ordered limits force a ratio of at least three for every stable target.
-
-The target can be any stable metric space. No assertion of a stable equivalent Banach norm, translation invariance, superstability or a general nonseparable embedding is needed. Corollary 5.1 also deals with coarse maps from separable spaces whose image may fail to be separable. Corollary 5.2 concerns comparisons over countable ranges.
+**[Formal scope, pp. 10–11](paper.tex#L837).** Section 6 and the [proof map](../VERIFICATION.md#proof-map) compare the construction with Lean. Both parts of Theorem A are verified. [Corollary 5.1](paper.tex#L762) on coarse and uniform embeddings and [Corollary 5.2](paper.tex#L803) on cut stability use published results and have written proofs only. The latter applies to nonseparable spaces because each pair of maps has countable range.
 
 ## Prior work and scope of the search
 
@@ -36,6 +34,8 @@ The target can be any stable metric space. No assertion of a stable equivalent B
 
 ## Reproduction
 
-Run twice in the source directory with pdfLaTeX, or use latexmk -pdf paper.tex. References are embedded. The proof is analytic and uses no numerical search or computed table.
+Run `pdflatex -no-shell-escape paper.tex` twice in this directory. The bibliography and TikZ figure are embedded in the source. To check the repository hashes and rebuild in a temporary directory, run `python3 verify_papers.py` from the repository root.
 
 The source attributes the investigation to Wentao Li and the proof and drafting to ChatGPT (OpenAI).
+
+[First PDF](https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/58ba164a6d6ac74e9b02578580cd054e7a10213e/paper/paper.pdf) · [First source](https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/58ba164a6d6ac74e9b02578580cd054e7a10213e/paper/paper.tex) · [Manuscript history](../README.md#manuscript-history)

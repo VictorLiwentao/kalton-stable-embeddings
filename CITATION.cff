@@ -21,6 +21,6 @@ preferred-citation:
     - name: "ChatGPT (OpenAI)"
   title: "Stable metrics on separable reflexive Banach spaces with sharp distortion three"
   year: 2026
-  date-released: 2026-12-25
+  date-released: 2026-12-26
   url: "https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/main/paper/paper.pdf"
-  notes: "Research manuscript."
+  notes: "First draft December 25, 2026. Revised December 26, 2026. Theorem A formalized in Lean 4."
