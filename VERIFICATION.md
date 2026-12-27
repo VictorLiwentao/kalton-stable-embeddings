@@ -13,6 +13,12 @@ bash verify.sh
 
 This builds the library, prints the declarations and their dependencies on axioms, then replays the project modules from their imports with Lean's kernel. To recheck the transitive declaration dependencies of both results with the Rust implementation Nanoda, run `bash verify.sh --nanoda`. The configuration permits only `propext`, `Classical.choice` and `Quot.sound`. This optional step requires `leanexport` and `nanoda_bin` on the Lake environment path. The ordinary build and audit use just Lean and Mathlib.
 
+### Compare the statements
+
+[Challenge.lean](Challenge.lean) contains the definitions and the compared theorems without proofs and imports only Mathlib. The build therefore reports `sorry` for that file. [Solution.lean](Solution.lean) proves the same statements from the library. On Linux with bubblewrap, `lake comparator` checks that the statements and definitions agree and that the proofs use only the three permitted axioms.
+
+`lake env lean verification/Compared.lean` checks the axiom dependencies of every declaration in the project modules, including private ones.
+
 ## The exact claim
 
 * [Kalton.Stable and Kalton.Coarse](Kalton/Embedding.lean) use the actual metric via `dist`. Stability quantifies over arbitrary bounded sequences and both ultrafilters, including principal ones. The inner sequences of distances and their ultralimits are bounded by the triangle inequality. Coarse control is by monotone functions, the lower one tending to infinity.

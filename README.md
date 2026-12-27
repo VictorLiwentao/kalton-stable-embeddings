@@ -31,6 +31,8 @@ This answers the separable case of Problem 6.1 and all of Problem 6.2. The const
 | Lower bound on distortion | [Kalton.optimal](Kalton/Sharp.lean#L159) |
 | Stability and coarse control | [Definitions](Kalton/Embedding.lean) |
 
+[Challenge.lean](Challenge.lean) states both parts of Theorem A using only Mathlib. [Solution.lean](Solution.lean) proves these statements from the library, and [formalization.yaml](formalization.yaml) records the scope, sources and authorship.
+
 The Lean development covers both parts of Theorem A. The paper also gives two corollaries using earlier literature. Those corollaries have written proofs only.
 
 ### Reproduce the checks
@@ -55,6 +57,6 @@ Run `python3 verify_papers.py` to check the file hashes and rebuild the PDF with
 
 ## Citation and provenance
 
-Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the argument, manuscript and Lean proof. The [original research folder](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/kalton-stability) preserves the earlier layout and the manuscript date.
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the argument, manuscript and Lean proof. `Challenge.lean`, `Solution.lean` and the metadata were written with Claude Code. The [original research folder](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/kalton-stability) preserves the earlier layout and the manuscript date.
 
 [Original problem record](paper/target.json) · [Research catalogue](https://github.com/VictorLiwentao/math) · [Apache 2.0](LICENSE)
