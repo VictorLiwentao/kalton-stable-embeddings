@@ -1,8 +1,8 @@
-# Stable metrics on separable reflexive Banach spaces
+# Stable metrics on separable reflexive Banach spaces with sharp distortion three
 
-**Wentao Li and ChatGPT (OpenAI)** · First draft December 25, 2026 · Revised December 26, 2026
+**Wentao Li** · First draft December 25, 2026 · Revised December 27, 2026
 
-[Paper](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Lean proof](Kalton.lean) · [Paper-to-Lean guide](VERIFICATION.md#proof-map) · [BibTeX](citation.bib)
+[Paper](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Lean proof](Kalton.lean) · [Paper-to-Lean guide](VERIFICATION.md#proof-map) · [BibTeX](citation.bib) · [Version history](#version-history)
 
 [Kalton’s Problems 6.1 and 6.2](https://kaltonmemorial.missouri.edu/assets/docs/qjm2007.pdf#page=20) ask about embeddings of reflexive Banach spaces and their unit balls into stable metric spaces. A metric is stable when, for every pair of bounded sequences, the two iterated ultralimits of their distances agree.
 
@@ -19,9 +19,9 @@ This answers the separable case of Problem 6.1 and all of Problem 6.2. The const
 
 ## Reading the proof
 
-* [Pages 3–5](paper/paper.tex#L268) explain why the two orders of limits are forced into the same shrinking intervals.
-* [Pages 7–8](paper/paper.tex#L551) show how one functional controls the error even when the minimizing level changes with the input.
-* [Pages 8–9](paper/paper.tex#L671) give the sharp example. The rows of its distance matrix tend to 3/2 and the columns to 1/2.
+* [Pages 4–6](paper/paper.tex#L280) explain why the two orders of limits are forced into the same shrinking intervals.
+* [Pages 8–10](paper/paper.tex#L608) show how one functional controls the error even when the minimizing level changes with the input.
+* [Pages 10–11](paper/paper.tex#L736) give the sharp example. The rows of its distance matrix tend to 3/2 and the columns to 1/2.
 
 ## Proof in Lean 4
 
@@ -33,7 +33,7 @@ This answers the separable case of Problem 6.1 and all of Problem 6.2. The const
 
 [Challenge.lean](Challenge.lean) states both parts of Theorem A using only Mathlib. [Solution.lean](Solution.lean) proves these statements from the library, and [formalization.yaml](formalization.yaml) records the scope, sources and authorship.
 
-The Lean development covers both parts of Theorem A. The paper also gives two corollaries using earlier literature. Those corollaries have written proofs only.
+The Lean development covers both parts of Theorem A. The [finite-stage estimates](paper/paper.tex#L429) and Corollaries 5.1 and 5.2 have written proofs. [Section 6](paper/paper.pdf#page=12) links the embedding and the lower bound to their Lean declarations.
 
 ### Reproduce the checks
 
@@ -50,13 +50,18 @@ The project pins Lean 4.35.0 and [Mathlib](https://github.com/leanprover-communi
 
 Run `python3 verify_papers.py` to check the file hashes and rebuild the PDF with pdfLaTeX in a temporary directory.
 
-## Manuscript history
+<a id="manuscript-history"></a>
 
-* **December 26, 2026** · [Revised PDF](paper/paper.pdf) · [LaTeX](paper/paper.tex) — expanded proofs, a distance matrix for the sharp example and a comparison with the Lean argument. Theorem A and the Lean files are unchanged.
-* **December 25, 2026** · [First PDF](https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/58ba164a6d6ac74e9b02578580cd054e7a10213e/paper/paper.pdf) · [LaTeX](https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/58ba164a6d6ac74e9b02578580cd054e7a10213e/paper/paper.tex)
+## Version history
+
+| Date | Version | Files |
+|---|---|---|
+| Dec 27, 2026 | **Hexagon edition** · [Section 2.3](paper/paper.pdf#page=6) gives an error bound and an exact stabilization criterion | [PDF](paper/paper.pdf) · [LaTeX](paper/paper.tex) |
+| Dec 26, 2026 | Expanded proofs, distance matrix and comparison with Lean | [PDF](https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/2f770d23bc73fb9130fec33d8a49e2888d9c8df4/paper/paper.pdf) · [LaTeX](https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/2f770d23bc73fb9130fec33d8a49e2888d9c8df4/paper/paper.tex) |
+| Dec 25, 2026 | First draft | [PDF](https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/58ba164a6d6ac74e9b02578580cd054e7a10213e/paper/paper.pdf) · [LaTeX](https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/58ba164a6d6ac74e9b02578580cd054e7a10213e/paper/paper.tex) |
 
 ## Citation and provenance
 
-Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the argument, manuscript and Lean proof. `Challenge.lean`, `Solution.lean` and the metadata were written with Claude Code. The [original research folder](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/kalton-stability) preserves the earlier layout and the manuscript date.
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the argument, manuscript and Lean proof. `Challenge.lean`, `Solution.lean` and the metadata were written with Claude Code. OpenAI Codex revised the paper and developed the finite-stage estimates in Section 2.3. The [original research folder](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/kalton-stability) preserves the earlier layout and the manuscript date.
 
 [Original problem record](paper/target.json) · [Research catalogue](https://github.com/VictorLiwentao/math) · [Apache 2.0](LICENSE)

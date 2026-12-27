@@ -18,9 +18,8 @@ preferred-citation:
   authors:
     - family-names: Li
       given-names: Wentao
-    - name: "ChatGPT (OpenAI)"
   title: "Stable metrics on separable reflexive Banach spaces with sharp distortion three"
   year: 2026
-  date-released: 2026-12-26
+  date-released: 2026-12-27
   url: "https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/main/paper/paper.pdf"
-  notes: "First draft December 25, 2026. Revised December 26, 2026. Theorem A formalized in Lean 4."
+  notes: "First draft December 25, 2026. Hexagon edition revised December 27, 2026. Theorem A formalized in Lean 4. AI contributions are detailed in the manuscript."

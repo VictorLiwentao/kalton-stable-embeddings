@@ -1,12 +1,16 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
-\documentclass[11pt,reqno,oneside]{amsart}
+\documentclass[11pt,letterpaper]{article}
+\usepackage{amsmath,amsthm}
+% All figures are typeset directly by pdfLaTeX.
+\newcommand{\DoNotLoadEpstopdf}{}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,mathtools,amssymb,microtype,xcolor}
-\usepackage[letterpaper,textwidth=6.24in,textheight=8.96in,headheight=14pt,headsep=.22in,centering]{geometry}
+\usepackage[letterpaper,textwidth=6.24in,textheight=8.97in,headheight=14pt,headsep=17pt,footskip=28pt,top=1.06in]{geometry}
 \definecolor{ink}{HTML}{114765}
-\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
-\hypersetup{pdfauthor={Wentao Li and ChatGPT (OpenAI)},pdftitle={Stable metrics on separable reflexive Banach spaces with sharp distortion three}}
+\usepackage[bookmarksnumbered,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdfauthor={Wentao Li},pdftitle={Stable metrics on separable reflexive Banach spaces with sharp distortion three},
+ pdfsubject={Functional analysis and metric geometry},pdfkeywords={Stable metric, bi-Lipschitz embedding, reflexive Banach space, iterated limits}}
 \newtheorem{main}{Theorem}
 \renewcommand\themain{\Alph{main}}
 \newtheorem{theorem}{Theorem}[section]
@@ -32,50 +36,53 @@
 \usepackage{bookmark}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\usepackage{etoolbox,needspace}
-\makeatletter
-\patchcmd{\@maketitle}{\topskip42\p@}{\topskip20\p@}{}{}
-
-\renewcommand{\@settitle}{%
-  \vbox{\centering\large\bfseries\@title\par}}
-\renewcommand{\@setauthors}{%
-  \vskip 5pt\relax
-  \begingroup\author@andify\authors
-  \vbox{\centering\normalsize\authors\par}\endgroup
-  \vskip 8pt\relax}
-\makeatother
+\usepackage{needspace,fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Stable metrics on separable reflexive Banach spaces}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
 \setlength{\parindent}{1.35em}
-\clubpenalty=5000
-\widowpenalty=5000
-\displaywidowpenalty=5000
-
-\setlength{\emergencystretch}{1.25em}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=6000
+\setlength{\emergencystretch}{1.6em}
 \raggedbottom
-\title[Stable metrics on separable reflexive Banach spaces]{Stable metrics on separable reflexive Banach spaces\\ with sharp distortion three}
-\author{Wentao Li}
-\author{ChatGPT (OpenAI)}
-\date{First draft December 25, 2026 \enspace$\cdot$\enspace Revised December 26, 2026}
-\subjclass[2020]{Primary 46B85. Secondary 46B10, 51F30}
-\keywords{Stable metric, reflexivity, bi-Lipschitz embedding, iterated limits}
+\newcommand{\proofsrc}{https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/9236081274b4a022cd24b4d7b760fcf7b04fc7d7}
+\newcommand{\leandecl}[2]{\href{\proofsrc/Solution.lean\#L#1}{\texttt{#2}}}
 \begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Stable metrics on separable reflexive\\[3pt]Banach spaces with sharp distortion three\par}
+\vspace{10pt}
+{\large Wentao Li\par}
+\vspace{5pt}
+{\small First draft December 25, 2026 \enspace$\cdot$\enspace Revised December 27, 2026\par}
+\end{center}
+\vspace{3pt}
 \begin{abstract}
-Every separable reflexive Banach space admits a bi-Lipschitz
-embedding into a stable metric space with distortion at most three.
-This bound is optimal even for the closed unit ball of a renorming
-of real $\ell_2$. This answers Kalton's questions on coarse and uniform
-embeddings in the separable case. We discretize one variable in the dual formula for the norm
-to obtain a stable kernel satisfying a directed triangle inequality.
-Successive modifications of the metric at a dense sequence of points
-force both iterated limits of the final distance into the same shrinking
-intervals. Both bounds on the
-optimal distortion are formalized in Lean~4.
+\noindent
+Every separable reflexive Banach space admits a stable metric
+between one third of the norm distance and the norm distance itself.
+The distortion bound of three is optimal even on the closed unit ball
+of a space linearly isomorphic to real $\ell_2$. This answers the
+separable case of Kalton's Problem 6.1 and all of Problem 6.2 on
+coarse and uniform embeddings. We discretize one variable in the
+dual formula for the norm to construct a stable kernel satisfying a
+directed triangle inequality. Successive modifications at a dense
+sequence of points then confine both iterated limits of the distance
+to the same shrinking intervals. The embedding theorem and the
+matching lower bound are formalized in Lean 4.
 \end{abstract}
-\maketitle
-\markboth{Wentao Li and ChatGPT (OpenAI)}{Stable metrics on separable reflexive Banach spaces}
-
+\medskip
 \section{Introduction}\label{intro}
 
 \subsection{Kalton's questions}
+The distances between two bounded sequences form an infinite matrix.
+Taking limits first along its rows and then down the resulting column
+can give a different answer from taking the limits in reverse order.
+How much must the distances change to eliminate this discrepancy for
+all pairs of sequences at once?
+
 A metric space $(M,\delta)$ is \emph{stable} if for every pair of
 bounded sequences $(x_i)$ and $(y_j)$ in $M$ and every pair of free
 ultrafilters $\U,\V$ on $\N$,
@@ -114,7 +121,7 @@ uniform embedding there. This answers the separable case of Kalton's
 Problem~6.1 and all of Problem~6.2.
 
 The distinction between a stable metric and a stable norm is essential.
-For example, Tsirelson's space admits no translation-invariant stable
+For example, Tsirelson's space \cite{Tsi} admits no translation-invariant stable
 metric uniformly equivalent to its norm distance, by the argument of
 Ben Yaacov, Berenstein and Ferri \cite[proof of Theorem~4.2]{BBF}
 using Raynaud \cite{Raynaud}. In our construction, the distance
@@ -127,6 +134,11 @@ correspondence with the two formal statements and describes where
 the formal and written arguments differ.
 
 \subsection{Related results}
+The order of two limits also plays a central role in Grothendieck's
+criterion for weak compactness in spaces of continuous functions
+\cite{Grothendieck}. In the metric setting the array in
+\eqref{stable} consists of evaluations of the functions
+$y\mapsto\delta(x_i,y)$, restricted to a bounded set.
 Krivine and Maurey \cite{KM} introduced stability for Banach spaces,
 and Garling \cite{Garling} considered its metric formulation.
 Baudier and Lancien \cite[Theorem~3 and Corollary~5]{BL} strengthened
@@ -414,6 +426,51 @@ limits. The conclusion follows without interchanging either limit with
 the supremum over $N$.
 \end{proof}
 
+\subsection{When a finite stage already gives the distance}\label{finite}
+There is a quantitative reason that the definition of $D$ is local
+at each pair. Write
+\[
+ r_N(x,y)=\min_{k\le N}\min\{\norm{x-z_k},\norm{y-z_k}\}.
+\]
+Then
+\begin{equation}\label{local-control}
+ 0\le D(x,y)-D_N(x,y)\le \tfrac23 r_N(x,y).
+\end{equation}
+Moreover, if $r_N(x,y)<d(x,y)/4$, then $D_N(x,y)=D(x,y)$.
+
+To prove both claims fix $x,y$ and abbreviate $d=d(x,y)$,
+$r=r_N(x,y)$. After interchanging the points if necessary, choose
+$k\le N$ with $\norm{y-z_k}=r$. The triangle inequality gives
+$g_{z_k}(x,y)\le(d+2r)/3$. In computing $D_m$ for any $m\ge N$,
+the input to $C_k$ is at least $d/3$. Its output lies between
+$d/3$ and $(d+2r)/3$. All remaining maps $C_{k-1},\ldots,C_1$ are
+$1$-Lipschitz. Comparing $D_m$ and $D_N$ and letting $m$ tend to
+infinity proves \eqref{local-control}.
+
+For exact equality, put $u=x-z_k$ and $v=y-z_k$. By
+\eqref{directed} and \eqref{tri},
+\[
+ f_{z_k}(x,y)\ge F(u,v)\ge F(u,0)-F(v,0)
+               =\norm u-\norm v\ge d-2r .
+\]
+If $4r<d$, this lower bound exceeds $(d+2r)/3$, so $C_k$ is
+constant. Every longer composition has the same value for this pair.
+
+Thus $D_N$ converges uniformly on compact sets of pairs, by covering
+the coordinate projections with finitely many small balls centred at
+the $z_k$. On compact subsets off the diagonal it eventually agrees
+with $D$ exactly. This observation also pinpoints the difficulty in
+Proposition~\ref{clip}. Bounded sets in $X$ need not be totally bounded. On an array
+of distances the index of stabilization can depend on both indices.
+For example, consider the truncated arrays
+\[
+ a_N(i,j)=\mathbf 1_{\{i<j\le N\}},\qquad i,j\in\N .
+\]
+For each $N$ both iterated limits vanish. Every entry stabilizes,
+yet the limit array has row limits one and column limits zero.
+The common finite list in \eqref{gap} controls both orders
+simultaneously.
+
 \section{Finite covers of the dual ball}\label{construction}
 
 \subsection{Choosing the representatives}
@@ -581,8 +638,16 @@ We cannot repeat this truncation for a varying $v_j$, since the bound
 in \eqref{uniform} depends on $v$. Even convergence at every fixed
 level would leave a gap. For example, the array
 $a_{nj}=\mathbf 1_{\{n\ne j\}}$ tends to one as $j\to\infty$ for
-each $n$, whereas $\min_n a_{nj}=0$ for every $j$. We need a lower
-estimate that holds at all sufficiently large levels simultaneously.
+each $n$, whereas $\min_n a_{nj}=0$ for every $j$. The estimate we need has a precise order of quantifiers. For each
+$\varepsilon>0$ we must find a single $N$ and a single $\V$-large
+set $J$ such that
+\[
+       T_n(v_j)\ge T(b)-\varepsilon
+       \qquad (j\in J,\ n\ge N).
+\]
+The finite levels can then be handled by weak convergence. For the
+tail we will first choose one functional at $b$, and only afterwards
+choose a representative at each level.
 
 \begin{lemma}[Moving levels]\label{move}
 If $(v_j)$ is bounded in $X$ and converges weakly to $b$ along $\V$,
@@ -836,12 +901,30 @@ in constructing the dual covers in Section~\ref{construction}.
 
 \section{Formal verification}\label{formal}
 
-Both parts of Theorem~\ref{main} are formalized in Lean~4. The two
-declarations below link to the proof files at the version checked
-for this manuscript.
+Both parts of Theorem~\ref{main} are formalized in Lean~4. The
+public statements in the namespace \texttt{Kalton} separate the
+quantifiers that matter for sharpness.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantifier order & Lean declaration\\
+\midrule
+For each separable reflexive $X$, some stable target &
+\leandecl{22}{stable\_embedding}\\
+One real $X_0$ for all stable targets and all maps &
+\leandecl{37}{sharp\_distortion}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The upper bound is witnessed by a bijection. The lower bound
+allows arbitrary maps on the ball, including maps into stable
+spaces of larger cardinality. The links below give the underlying
+library proofs.
 
 \smallskip\noindent
-\href{https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/58ba164a6d6ac74e9b02578580cd054e7a10213e/Kalton/Scalars.lean#L42}{\texttt{Kalton.embedding}}
+\href{\proofsrc/Kalton/Scalars.lean\#L42}{\texttt{Kalton.embedding}}
 takes a separable real or complex normed space whose canonical map
 to its bidual is onto. It constructs a metric space and a bijection
 satisfying \eqref{sandwich}. Pulling the metric back by the bijection
@@ -850,7 +933,7 @@ all ultrafilters on $\N$. The declaration also includes coarse and
 uniform control on the whole space and a uniform embedding of the ball.
 
 \smallskip\noindent
-\href{https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/58ba164a6d6ac74e9b02578580cd054e7a10213e/Kalton/Sharp.lean#L159}{\texttt{Kalton.optimal}}
+\href{\proofsrc/Kalton/Sharp.lean\#L159}{\texttt{Kalton.optimal}}
 quantifies over all stable targets and all maps of the closed unit ball
 satisfying the two bounds in Theorem~\ref{main}. The space $X_0$ is
 implemented as the graph of the map from $\ell_2$ to $\ell_\infty$
@@ -901,21 +984,63 @@ Thus $C_k$ is nonconstant and $p_k\le\alpha<\beta\le q_k$ for
 every $k$, contradicting \eqref{cross}. This proves uniqueness directly in place of computing
 the width in \eqref{gap}.
 
-\subsection{Scope of the checks}
-The project builds with Lean~4.35.0 and Mathlib at
-\texttt{56a005855ea1}. Both declarations depend only on propositional
-extensionality, classical choice and quotient soundness. The project
-modules passed kernel replay, and Nanoda~0.4.19 checked the exported
-proof dependencies. Corollaries~\ref{equiv} and~\ref{cut} use results
-from the literature and have written proofs only.
+\subsection{From the dual cover to the metric}
+The key dependency is the passage from norm convergence of the
+representatives to a lower estimate uniform in the level. In the
+table each declaration links to the proof of that step or of a
+subsequent use.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Lean declaration\\
+\midrule
+Norm convergence in Lemma~\ref{cells} &
+ \href{\proofsrc/Kalton/Cells.lean\#L267}{\texttt{rep\_norm}}\\
+Uniform tail estimate \eqref{tail} &
+ \href{\proofsrc/Kalton/Moving.lean\#L122}{\texttt{support\_tail}}\\
+Weak continuity in Lemma~\ref{move} &
+ \href{\proofsrc/Kalton/Moving.lean\#L145}{\texttt{moving\_level}}\\
+Separation of possible limits in Proposition~\ref{clip} &
+ \href{\proofsrc/Kalton/Clamp.lean\#L80}{\texttt{Locked.separate}}\\
+Stability of the assembled metric &
+ \href{\proofsrc/Kalton/Assemble.lean\#L211}{\texttt{dist\_stable}}\\
+Lower bound from \eqref{halfgraph} &
+ \href{\proofsrc/Kalton/Sharp.lean\#L108}{\texttt{obstruction}}\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\smallskip\noindent\textbf{Contributions.}
-Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
-the mathematical argument and prepared the manuscript and Lean
-formalization.
+\subsection{Scope of the checks}
+\href{\proofsrc/verify.sh}{Revision \texttt{9236081274b4}} uses Lean~4.35.0 and
+Mathlib \texttt{56a005855ea1}. The \href{\proofsrc/verification/audit.log}{axiom
+report} lists only propositional extensionality, classical choice
+and quotient soundness for the library theorems. The repository
+records \href{\proofsrc/verification/replay.log}{kernel replay} of
+the project modules and a \href{\proofsrc/verification/nanoda.log}{Nanoda
+check} of the exported proof dependencies. The finite-stage estimates
+in Section~\ref{finite} and Corollaries~\ref{equiv} and~\ref{cut}
+are written arguments outside these checks.
+
+From the project root, run \texttt{lake exe cache get} followed by
+\texttt{bash verify.sh} for the library checks. To check the two public
+statements and their dependencies, run \texttt{lake build Solution}
+followed by
+\href{\proofsrc/verification/Compared.lean}{\texttt{lake env lean verification/Compared.lean}}.
+The proof imports the library directly, independently of
+\texttt{Challenge.lean}.
+
+\Needspace{9\baselineskip}
+\medskip\noindent\textbf{Contributions and provenance.}
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the
+proof, manuscript and Lean library. Claude Code (Claude Opus 5.6)
+prepared the standalone statements, their derivations and an audit.
+OpenAI Codex revised the paper and developed the estimates in
+Section~\ref{finite}.
 
 \begin{thebibliography}{99}
-\setlength{\itemsep}{3pt}
+\small
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
 \raggedright
 \bibitem{B}
 F.~P. Baudier,
@@ -961,6 +1086,12 @@ in \emph{Probability Measures on Groups} (Oberwolfach, 1981),
 Lecture Notes in Math. \textbf{928}, Springer, 1982, 121--175.
 \doi{10.1007/BFb0093223}.
 
+\bibitem{Grothendieck}
+A.~Grothendieck,
+Crit\`eres de compacit\'e dans les espaces fonctionnels g\'en\'eraux,
+\emph{Amer. J. Math.} \textbf{74} (1952), 168--186.
+\doi{10.2307/2372076}.
+
 \bibitem{K}
 N.~J. Kalton,
 Coarse and uniform embeddings into reflexive spaces,
@@ -978,6 +1109,12 @@ Y.~Raynaud,
 Espaces de Banach superstables, distances stables et hom\'eomorphismes uniformes,
 \emph{Israel J. Math.} \textbf{44} (1983), 33--52.
 \doi{10.1007/BF02763170}.
+
+\bibitem{Tsi}
+B.~S. Tsirel'son,
+Not every Banach space contains an imbedding of $\ell_p$ or $c_0$,
+\emph{Funct. Anal. Appl.} \textbf{8} (1974), 138--141.
+\doi{10.1007/BF01078599}.
 \end{thebibliography}
 \end{document}
 

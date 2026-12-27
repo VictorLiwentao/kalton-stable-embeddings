@@ -1,6 +1,6 @@
 # Stable metrics on separable reflexive Banach spaces
 
-This Lean project checks both parts of Theorem A. See [the axiom report](verification/audit.log) for the definitions and result types. The mathematical sources are N. J. Kalton, [Coarse and uniform embeddings into reflexive spaces](https://doi.org/10.1093/qmath/ham018), Problems 6.1 and 6.2, and the [accompanying manuscript](paper/paper.pdf) by Wentao Li and ChatGPT (OpenAI), first drafted December 25 and revised December 26, 2026. ChatGPT produced the formalization.
+This Lean project checks both parts of Theorem A. See [the axiom report](verification/audit.log) for the definitions and result types. The mathematical sources are N. J. Kalton, [Coarse and uniform embeddings into reflexive spaces](https://doi.org/10.1093/qmath/ham018), Problems 6.1 and 6.2, and the [accompanying manuscript](paper/paper.pdf) by Wentao Li, first drafted December 25 and revised December 27, 2026. ChatGPT (OpenAI) developed the proof and formalization.
 
 ## Reproduce
 
@@ -37,4 +37,4 @@ This builds the library, prints the declarations and their dependencies on axiom
 | Lemma 2.1 and stability | [Assemble](Kalton/Assemble.lean) proves `dist_middle`, `thresholds` and `dist_stable`. The two iterated limits are fixed by all the same finite clamps. If they differed, every anchor would leave a common gap, contradicting the weak-center estimates. |
 | Sharpness | [Example](Kalton/Example.lean) builds a graph norm. [Sharp](Kalton/Sharp.lean) proves `far`, `near`, `obstruction` and `optimal`. The coordinates and normalization match Figure 1 and (5.1). Only the lower bound above the diagonal and the upper bound on and below it are needed in Lean. |
 
-The code establishes the stated embedding and optimum. It does not encode the literature survey, the alternate potential argument, or the two further corollaries that invoke other papers. Successful replay establishes the Lean statements. It does not establish novelty or constitute external mathematical review.
+The code establishes the stated embedding and optimum. It does not encode the literature survey, the alternate potential argument, the [finite-stage estimates in Section 2.3](paper/paper.tex#L429), or the two further corollaries that invoke other papers. Successful replay establishes the Lean statements. It does not establish novelty or constitute external mathematical review.
