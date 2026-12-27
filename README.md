@@ -63,6 +63,6 @@ Run `python3 verify_papers.py` to check the file hashes and rebuild the PDF with
 
 ## Citation and provenance
 
-Wentao Li initiated the project and reviewed the Lean statements. GPT-6.3 Astra (OpenAI) wrote the paper and proved Theorem A in Lean 4. Codex contributed Section 2.3. Claude Opus 5.6 audited the formalization. The [original research folder](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/kalton-stability) preserves the earlier layout and the manuscript date.
+Wentao Li initiated the project, reviewed the main results, and compared the theorem statements with their Lean formalizations. GPT-6.3 Astra (OpenAI) carried out most of the work, developing the proofs, writing the manuscript, and formalizing both parts of Theorem A in Lean 4. Claude Opus 5.6 (Anthropic) audited the formalization. The [original research folder](https://github.com/VictorLiwentao/math/tree/3014660faffd5ef26af34408e6f96e67d16ed330/docs/research-notes/kalton-stability) preserves the earlier layout and the manuscript date.
 
 [Original problem record](paper/target.json) · [Research catalogue](https://github.com/VictorLiwentao/math) · [Apache 2.0](LICENSE)

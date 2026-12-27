@@ -38,6 +38,6 @@ Kalton's [Problems 6.1 and 6.2, p. 412](https://kaltonmemorial.missouri.edu/asse
 
 Run `pdflatex -no-shell-escape paper.tex` twice in this directory. The bibliography and TikZ figure are embedded in the source. To check the repository hashes and rebuild in a temporary directory, run `python3 verify_papers.py` from the repository root.
 
-The [contributions statement](paper.pdf#page=13) describes the roles of Wentao Li, GPT-6.3 Astra, Codex and Claude Opus 5.6.
+The [contributions statement](paper.pdf#page=13) describes the roles of Wentao Li, GPT-6.3 Astra and Claude Opus 5.6. Codex contributed the estimates in Section 2.3.
 
 [First PDF](https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/58ba164a6d6ac74e9b02578580cd054e7a10213e/paper/paper.pdf) · [First source](https://github.com/VictorLiwentao/kalton-stable-embeddings/blob/58ba164a6d6ac74e9b02578580cd054e7a10213e/paper/paper.tex) · [Version history](../README.md#version-history)
