@@ -4,7 +4,7 @@ title: "Stable metrics on separable reflexive Banach spaces with sharp distortio
 authors:
   - family-names: Li
     given-names: Wentao
-  - name: "ChatGPT (OpenAI)"
+  - name: "GPT-6.3 Astra (OpenAI)"
 repository-code: "https://github.com/VictorLiwentao/kalton-stable-embeddings"
 license: Apache-2.0
 abstract: "Theorem A gives a stable metric with distortion at most three and a matching lower bound. Both statements are formalized in Lean 4."

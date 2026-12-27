@@ -1,6 +1,6 @@
 # Stable metrics on separable reflexive Banach spaces
 
-This Lean project checks both parts of Theorem A. See [the axiom report](verification/audit.log) for the definitions and result types. The mathematical sources are N. J. Kalton, [Coarse and uniform embeddings into reflexive spaces](https://doi.org/10.1093/qmath/ham018), Problems 6.1 and 6.2, and the [accompanying manuscript](paper/paper.pdf) by Wentao Li, first drafted December 25 and revised December 27, 2026. ChatGPT (OpenAI) developed the proof and formalization.
+This Lean project checks both parts of Theorem A. See [the axiom report](verification/audit.log) for the definitions and result types. The mathematical sources are N. J. Kalton, [Coarse and uniform embeddings into reflexive spaces](https://doi.org/10.1093/qmath/ham018), Problems 6.1 and 6.2, and the [accompanying manuscript](paper/paper.pdf) by Wentao Li, first drafted December 25 and revised December 27, 2026. GPT-6.3 Astra (OpenAI) developed the proof and formalization.
 
 ## Reproduce
 
